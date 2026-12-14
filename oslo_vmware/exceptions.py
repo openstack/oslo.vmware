@@ -165,35 +165,6 @@ class ImageTransferException(VMwareDriverException):
         self.cause = cause
 
 
-def _print_deprecation_warning(clazz):
-    LOG.warning(
-        "Exception %s is deprecated, it will be removed in the next release.",
-        clazz.__name__,
-    )
-
-
-class VMwareDriverConfigurationException(VMwareDriverException):
-    """Base class for all configuration exceptions."""
-
-    msg_fmt = _("VMware Driver configuration fault.")
-
-    def __init__(self, message=None, details=None, **kwargs):
-        super().__init__(message, details, **kwargs)
-        _print_deprecation_warning(self.__class__)
-
-
-class UseLinkedCloneConfigurationFault(VMwareDriverConfigurationException):
-    msg_fmt = _("No default value for use_linked_clone found.")
-
-
-class MissingParameter(VMwareDriverException):
-    msg_fmt = _("Missing parameter : %(param)s")
-
-    def __init__(self, message=None, details=None, **kwargs):
-        super().__init__(message, details, **kwargs)
-        _print_deprecation_warning(self.__class__)
-
-
 class AlreadyExistsException(VimException):
     msg_fmt = _("Resource already exists.")
     code = 409

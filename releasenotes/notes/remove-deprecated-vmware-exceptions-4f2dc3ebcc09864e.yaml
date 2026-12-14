@@ -1,0 +1,7 @@
+---
+upgrade:
+  - |
+    The ``VMwareDriverConfigurationException``,
+    ``UseLinkedCloneConfigurationFault`` and ``MissingParameter`` exception
+    classes have been removed from ``oslo_vmware.exceptions``. They were
+    deprecated in oslo.vmware 0.15.0.
